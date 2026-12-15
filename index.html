@@ -2,30 +2,51 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CARD K&C · Nosso Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef3ee;--card:#fff;--ink:#2b1d16;--mar:#8a3b12;--ok:#1f6b45;--no:#a52a2a;--line:#c9d6cb}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17120f;--card:#241c17;--ink:#f3ebe4;--mar:#e59a62;--ok:#6fce9c;--no:#ff8f86;--line:#45382f}}
-body{margin:0 auto;max-width:560px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-h1{font:700 2rem Georgia,serif;color:var(--mar);margin:8px 0}
-nav{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
-button,input{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px}
-button{cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-article{background:var(--card);border-left:6px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#24312d;--soft:#62746d;--brand:#1f4d43;--on:#fff;--sun:#f2b84b;--line:#dbe5e0;--ok:#1f7a4d;--no:#b23b3b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101715;--card:#1a2421;--ink:#eaf2ee;--soft:#9db0a8;--line:#2e3d38;--ok:#6fd3a0;--no:#ff9a92}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+header{background:var(--brand);color:var(--on);padding:calc(24px + env(safe-area-inset-top)) 16px 56px;text-align:center;border-radius:0 0 32px 32px}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0}
+h1{font-size:2.1rem}
+#status{font-size:.85rem;opacity:.8}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 32px}
+#dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--card);padding:8px;border-radius:20px;margin-top:-34px;box-shadow:0 8px 24px #0002}
+button,input{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:transparent;padding:10px 14px}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+#dias button{border:0;padding:8px 0;line-height:1.2;font-size:.85rem}
+#dias small{display:block;font-size:1.1rem}
+#dias [aria-pressed=true]{background:var(--sun);color:#24312d}
+article,details{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;border:2px solid transparent}
 article.ok{border-color:var(--ok)}article.no{border-color:var(--no)}
-h2{font:700 1.1rem Georgia,serif;margin:0}
-input{width:100%;box-sizing:border-box;margin-top:6px}
+h2{font-size:1.25rem}
+p{margin:4px 0 12px;color:var(--soft);overflow-wrap:anywhere}
+.linha{display:flex;gap:8px;flex-wrap:wrap}
+.status button{flex:1}
+article.ok .status .ok,article.no .status .no,.principal{color:var(--card);border-color:transparent}
+article.ok .status .ok{background:var(--ok)}
+article.no .status .no{background:var(--no)}
+.principal{background:var(--ink)}
+.acoes{justify-content:flex-end;margin-top:8px}
+.acoes button{border:0;color:var(--soft);padding:6px 8px;font-size:.9rem}
+input{width:100%;margin:0 0 8px}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:12px}
+#resumo,.vazio{text-align:center;color:var(--soft);margin-top:20px}
 </style>
 </head>
 <body>
-<h1>Nosso Café</h1>
-<div id="status">Carregando…</div>
-<nav id="pessoas"></nav>
-<nav id="dias"></nav>
-<main id="refeicoes"></main>
+<header><h1>Nosso Café</h1><div id="status">Carregando…</div></header>
+<div class="wrap">
+<nav id="dias" aria-label="Dia da semana"></nav>
 <p id="resumo"></p>
-<script type="module" src="app.js"></script>
+<main id="refeicoes"></main>
+</div>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
