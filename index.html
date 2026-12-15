@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CARD K&C · Nosso Café</title>
+<style>
+:root{color-scheme:light;--bg:#eef3ee;--card:#fff;--ink:#2b1d16;--mar:#8a3b12;--ok:#1f6b45;--no:#a52a2a;--line:#c9d6cb}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17120f;--card:#241c17;--ink:#f3ebe4;--mar:#e59a62;--ok:#6fce9c;--no:#ff8f86;--line:#45382f}}
+body{margin:0 auto;max-width:560px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+h1{font:700 2rem Georgia,serif;color:var(--mar);margin:8px 0}
+nav{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+article{background:var(--card);border-left:6px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+article.ok{border-color:var(--ok)}article.no{border-color:var(--no)}
+h2{font:700 1.1rem Georgia,serif;margin:0}
+input{width:100%;box-sizing:border-box;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>Nosso Café</h1>
+<div id="status">Carregando…</div>
+<nav id="pessoas"></nav>
+<nav id="dias"></nav>
+<main id="refeicoes"></main>
+<p id="resumo"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
